@@ -202,11 +202,12 @@ const bot = {
         age >= 30;
 
       // Determine which exit condition applies (priority order as listed).
+      // Exit rules are kind-specific: each sleeve uses only its own thresholds.
       let exit = false;
-      if (probeCond) exit = true; // probe
-      else if (leaderCond) exit = true;
-      else if (washoutCond) exit = true;
-      else if (trendCond) exit = true;
+      if (m.kind === "probe") exit = probeCond;
+      else if (m.kind === "leader") exit = leaderCond;
+      else if (m.kind === "trend") exit = trendCond;
+      else exit = washoutCond;
 
       if (exit) {
         // Create a sell order for the full quantity held.
